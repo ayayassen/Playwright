@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node generate-testcases.js)",
+      "Bash(node -e \"const fs=require\\('fs'\\); const s=fs.statSync\\('TestCaseSheet.docx'\\); console.log\\('Size:', \\(s.size/1024\\).toFixed\\(1\\)+'KB'\\);\")",
+      "Bash(Remove-Item \"C:\\\\Users\\\\fts\\\\QA-FreightosTask\\\\tests\\\\example.spec.ts\")",
+      "PowerShell(python \"C:\\\\Users\\\\fts\\\\QA-FreightosTask\\\\insert_tcs.py\")",
+      "Bash(python scripts/office/unpack.py TestCaseSheet.docx unpacked_check)",
+      "PowerShell($env:PYTHONIOENCODING = \"utf-8\"; python \"C:\\\\Users\\\\fts\\\\AppData\\\\Roaming\\\\Claude\\\\local-agent-mode-sessions\\\\skills-plugin\\\\6a7b20cf-ed5c-4703-a4b0-9cf1fe0344bc\\\\c471583b-d00b-4d61-a711-29961fda98ef\\\\skills\\\\docx\\\\scripts\\\\office\\\\pack.py\" unpacked_check TestCaseSheet.docx --original TestCaseSheet.docx 2>&1)",
+      "Bash(python \"C:\\\\Users\\\\fts\\\\AppData\\\\Roaming\\\\Claude\\\\local-agent-mode-sessions\\\\skills-plugin\\\\6a7b20cf-ed5c-4703-a4b0-9cf1fe0344bc\\\\c471583b-d00b-4d61-a711-29961fda98ef\\\\skills\\\\docx\\\\scripts\\\\office\\\\unpack.py\" TestCaseSheet.docx unpacked_check/)",
+      "Bash(pandoc unpacked_check/word/document.xml -t markdown)",
+      "Bash(python -c ' *)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "mcp__Claude_in_Chrome__browser_batch",
+      "mcp__Claude_in_Chrome__computer",
+      "mcp__Claude_in_Chrome__navigate",
+      "Bash(New-Item -ItemType Directory -Force -Path \"C:\\\\Users\\\\fts\\\\QA-FreightosTask\\\\test-data\")",
+      "Bash(Out-Null)",
+      "Bash(python \"C:\\\\Users\\\\fts\\\\AppData\\\\Roaming\\\\Claude\\\\local-agent-mode-sessions\\\\skills-plugin\\\\6a7b20cf-ed5c-4703-a4b0-9cf1fe0344bc\\\\c471583b-d00b-4d61-a711-29961fda98ef\\\\skills\\\\docx\\\\scripts\\\\office\\\\unpack.py\" TestCaseSheet.docx unpacked_edit/)",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\fts\\\\QA-FreightosTask\\\\unpacked_edit\\\\word\" | ForEach-Object { $_.Name })",
+      "PowerShell($content = Get-Content \"C:\\\\Users\\\\fts\\\\QA-FreightosTask\\\\unpacked_edit\\\\word\\\\document.xml\" -Raw; $content.Length)",
+      "PowerShell($content = Get-Content \"C:\\\\Users\\\\fts\\\\QA-FreightosTask\\\\unpacked_edit\\\\word\\\\document.xml\" -Raw; $idx = $content.IndexOf\\(\"SELECT RATES FLOW\"\\); Write-Output \"Position: $idx\"; $content.Substring\\($idx, 500\\))"
+    ]
+  }
+}
